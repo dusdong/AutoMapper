@@ -56,7 +56,7 @@ cat > "$evidence/NuGet.Config" <<'XML'
 XML
 
 set --
-if [ "${DuR4Pack:-}" = true ] || [ "${DuR5Pack:-}" = true ]; then
+if [ "${DuR4Pack:-}" = true ] || [ "${DuR5Pack:-}" = true ] || [ "${DuR5StablePack:-}" = true ]; then
     set -- "-p:RepositoryCommit=$RepositoryCommit"
 fi
 if [ "$#" -ne 0 ] || [ "${API_COMPAT_ISOLATE_BUILD:-}" = true ]; then

@@ -30,11 +30,24 @@
     <AdditionalApiCompatOptions>--exclude-non-browsable --exclude-compiler-generated</AdditionalApiCompatOptions>
   </PropertyGroup>
 
-  <PropertyGroup Condition="'$(DuR4Pack)' == 'true' or '$(DuR5Pack)' == 'true'">
+  <PropertyGroup Condition="'$(DuR4Pack)' == 'true' or '$(DuR5Pack)' == 'true' or '$(DuR5LocalPack)' == 'true' or '$(DuR5StablePack)' == 'true'">
     <PackageProjectUrl>https://github.com/dusdong/AutoMapper</PackageProjectUrl>
     <RepositoryUrl>https://github.com/dusdong/AutoMapper.git</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(DuR5StablePack)' == 'true'">
+    <EmbedAllSources>true</EmbedAllSources>
+    <PathMap>$(ArtifactsPath)=/_build</PathMap>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(DuR5LocalPack)' == 'true'">
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <EnableSourceLink>false</EnableSourceLink>
+    <EmbedAllSources>true</EmbedAllSources>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <PathMap>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)/../..'))=/_,$(ArtifactsPath)=/_build</PathMap>
   </PropertyGroup>
 
   <ItemGroup>
@@ -43,9 +56,11 @@
 
   <ItemGroup>
     <None Include="..\..\icon.png" Pack="true" PackagePath="" Visible="False" />
-    <None Include="..\..\README.md" Pack="true" PackagePath="" Visible="False" Condition="'$(DuR4Pack)' != 'true' and '$(DuR5Pack)' != 'true'" />
+    <None Include="..\..\README.md" Pack="true" PackagePath="" Visible="False" Condition="'$(DuR4Pack)' != 'true' and '$(DuR5Pack)' != 'true' and '$(DuR5LocalPack)' != 'true' and '$(DuR5StablePack)' != 'true'" />
     <None Include="ApiCompat\README.package.md" Pack="true" PackagePath="README.md" Visible="False" Condition="'$(DuR4Pack)' == 'true' and '$(DuR5Pack)' != 'true'" />
     <None Include="ApiCompat\README.r5-package.md" Pack="true" PackagePath="README.md" Visible="False" Condition="'$(DuR5Pack)' == 'true'" />
+    <None Include="ApiCompat\README.r5-local-package.md" Pack="true" PackagePath="README.md" Visible="False" Condition="'$(DuR5LocalPack)' == 'true'" />
+    <None Include="ApiCompat\README.r5-stable-package.md" Pack="true" PackagePath="README.md" Visible="False" Condition="'$(DuR5StablePack)' == 'true'" />
     <None Condition="'$(DuAutoMapperCandidate)' == 'true'" Include="..\..\LICENSE.txt" Pack="true" PackagePath="" Visible="False" />
   </ItemGroup>
 
@@ -78,5 +93,9 @@
     <Using Include="AutoMapper.Execution.ExpressionBuilder" Static="true" />
     <Using Include="AutoMapper.Execution" />
     <Using Include="AutoMapper.Configuration" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(DuR5LocalPack)' == 'true' and '$(DuR5StandalonePack)' == 'true'">
+    <None Remove="ApiCompat\README.r5-local-package.md" />
+    <None Include="ApiCompat\README.r5-standalone-package.md" Pack="true" PackagePath="README.md" Visible="False" />
   </ItemGroup>
 </Project>

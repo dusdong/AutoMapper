@@ -168,6 +168,11 @@ public static class ExpressionBuilder
     public static Expression ContextMap(TypePair typePair, Expression sourceParameter, Expression destinationParameter, MemberMap memberMap)
     {
         var mapMethod = ContextMapMethod.MakeGenericMethod(typePair.SourceType, typePair.DestinationType);
+        if (Nullable.GetUnderlyingType(sourceParameter.Type) == typePair.SourceType)
+        {
+            // 外层源空检查在取值前处理 null，保留声明的运行时源类型。
+            sourceParameter = Property(sourceParameter, nameof(Nullable<int>.Value));
+        }
         return Expression.Call(ContextParameter, mapMethod, sourceParameter, destinationParameter, Constant(memberMap, typeof(MemberMap)));
     }
     public static Expression CheckContext(TypeMap typeMap) => typeMap.PreserveReferences || typeMap.RuntimeMaxDepth > 0 ? CheckContextCall : null;
