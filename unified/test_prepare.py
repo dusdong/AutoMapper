@@ -1,4 +1,5 @@
 import subprocess
+import os
 import sys
 import unittest
 import xml.etree.ElementTree as ET
@@ -18,7 +19,9 @@ class EnginePreparation(unittest.TestCase):
                     self.assertEqual(result.returncode, 2, result.stderr)
                     self.assertFalse(out.exists())
             valid = '16.2.0-unified.20261215.2'
-            subprocess.run([*command, valid], check=True)
+            # 固定的补丁摘要不能随仓库对象量或本机 Git 缩写偏好变化。
+            env = dict(os.environ, GIT_CONFIG_COUNT='1', GIT_CONFIG_KEY_0='core.abbrev', GIT_CONFIG_VALUE_0='12')
+            subprocess.run([*command, valid], check=True, env=env)
             project = ET.parse(out / 'src/AutoMapper/AutoMapper.csproj')
             self.assertEqual(project.findtext('PropertyGroup/Version'), valid)
 

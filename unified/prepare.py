@@ -41,7 +41,9 @@ def main():
         if name.endswith(('.cs', '.csproj')):
             (out / name).parent.mkdir(parents=True, exist_ok=True)
             (out / name).write_bytes(git('show', BASE + ':' + name))
-    patch = git('diff', '--no-ext-diff', '--no-color', FIRST_PARENT, LAST_FIX, '--', src)
+    # 原锁对照的是八位对象名的补丁，浅检出默认可能只有七位。
+    patch = git('diff', '--no-ext-diff', '--no-color', '--abbrev=8', '--src-prefix=a/', '--dst-prefix=b/',
+                FIRST_PARENT, LAST_FIX, '--', src)
     if hashlib.sha256(patch).hexdigest() != PATCH_SHA:
         raise ValueError('上游生产补丁与核准内容不一致')
     subprocess.run(['git', 'apply', '--no-index', '-'], input=patch, cwd=out, check=True,
