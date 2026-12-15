@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- 将本项目和 Program.cs 复制到空目录，使用独立离线源并传入 -p:CandidateVersion=本批版本。 -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Du.AutoMapper" Version="[$(CandidateVersion)]" />
+  </ItemGroup>
+</Project>
